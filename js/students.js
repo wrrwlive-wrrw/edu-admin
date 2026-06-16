@@ -2,16 +2,11 @@
 function renderStudents(el) {
   const students = Store.getStudents();
   const projects = Store.getProjects();
-  el.innerHTML = `
-    <div class="topbar">
-      <h1>学员管理</h1>
-      <div class="topbar-actions">
-        <button class="btn btn-primary" onclick="showAddStudent()">+ 添加学员</button>
-        <button class="btn btn-ghost" onclick="importStudents()">批量导入</button>
-      </div>
-    </div>
+  el.innerHTML += `
     <div class="card">
       <div class="toolbar">
+        <button class="btn btn-primary" onclick="showAddStudent()">+ 添加学员</button>
+        <button class="btn btn-ghost" onclick="importStudents()">批量导入</button>
         <input class="search-input" placeholder="搜索姓名/手机号..." oninput="filterStudents(this.value)">
         <select class="filter-select" onchange="filterStudentsByProject(this.value)">
           <option value="">全部项目</option>

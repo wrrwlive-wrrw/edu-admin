@@ -62,6 +62,31 @@ const Store = {
   getCertificates() { return this.getList('certificates'); },
   addCertificate(c) { return this.add('certificates', c); },
 
+  // 用户
+  getUsers() { return this.getList('edu_users'); },
+  addUser(u) { return this.add('edu_users', u); },
+  updateUser(id, u) { return this.update('edu_users', id, u); },
+  removeUser(id) { this.remove('edu_users', id); },
+  getCurrentUser() {
+    const u = localStorage.getItem('edu_currentUser');
+    return u ? JSON.parse(u) : null;
+  },
+  setCurrentUser(u) { localStorage.setItem('edu_currentUser', JSON.stringify(u)); },
+  logout() { localStorage.removeItem('edu_currentUser'); },
+  initDefaultUsers() {
+    if (this.getUsers().length === 0) {
+      this.addUser({ name: '管理员', role: '管理员', username: 'admin', password: 'admin123' });
+      this.addUser({ name: '张老师', role: '教务人员', username: 'zhang', password: '123456' });
+      this.addUser({ name: '李财务', role: '财务人员', username: 'li', password: '123456' });
+    }
+  },
+
+  // 财务记录
+  getFinances() { return this.getList('finances'); },
+  addFinance(f) { return this.add('finances', f); },
+  updateFinance(id, f) { return this.update('finances', id, f); },
+  removeFinance(id) { this.remove('finances', id); },
+
   // 数据导入导出
   exportAll() {
     return JSON.stringify({
@@ -69,7 +94,9 @@ const Store = {
       students: this.getStudents(),
       courses: this.getCourses(),
       teachers: this.getTeachers(),
-      certificates: this.getCertificates()
+      certificates: this.getCertificates(),
+      users: this.getUsers(),
+      finances: this.getFinances()
     }, null, 2);
   },
   importAll(jsonStr) {
@@ -79,8 +106,10 @@ const Store = {
     if (data.courses) this._saveAll('courses', data.courses);
     if (data.teachers) this._saveAll('teachers', data.teachers);
     if (data.certificates) this._saveAll('certificates', data.certificates);
+    if (data.users) this._saveAll('edu_users', data.users);
+    if (data.finances) this._saveAll('finances', data.finances);
   },
   clearAll() {
-    ['projects','students','courses','teachers','certificates'].forEach(k => localStorage.removeItem(k));
+    ['projects','students','courses','teachers','certificates','edu_users','finances'].forEach(k => localStorage.removeItem(k));
   }
 };

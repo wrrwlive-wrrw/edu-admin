@@ -2,16 +2,11 @@
 function renderCertificates(el) {
   const certs = Store.getCertificates();
   const projects = Store.getProjects();
-  el.innerHTML = `
-    <div class="topbar">
-      <h1>证书管理</h1>
-      <div class="topbar-actions">
-        <button class="btn btn-primary" onclick="showGenerateCert()">+ 批量生成证书</button>
-        <button class="btn btn-ghost" onclick="showVerifyCert()">证书查验</button>
-      </div>
-    </div>
+  el.innerHTML += `
     <div class="card">
       <div class="toolbar">
+        <button class="btn btn-primary" onclick="showGenerateCert()">+ 批量生成证书</button>
+        <button class="btn btn-ghost" onclick="showVerifyCert()">证书查验</button>
         <select class="filter-select" onchange="filterCerts(this.value)">
           <option value="">全部项目</option>
           ${projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}

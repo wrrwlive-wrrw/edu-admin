@@ -2,15 +2,12 @@
 function renderCourses(el) {
   const courses = Store.getCourses();
   const teachers = Store.getTeachers();
-  el.innerHTML = `
-    <div class="topbar">
-      <h1>课程/师资管理</h1>
-      <div class="topbar-actions">
+  el.innerHTML += `
+    <div class="card">
+      <div class="toolbar">
         <button class="btn btn-primary" onclick="showAddCourse()">+ 新增课程</button>
         <button class="btn btn-success" onclick="showAddTeacher()">+ 新增教师</button>
       </div>
-    </div>
-    <div class="card">
       <h3 style="margin-bottom:12px">课程列表</h3>
       <div id="coursesTable">${renderCoursesTable(courses)}</div>
     </div>

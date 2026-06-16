@@ -5,7 +5,25 @@ body {
   color: #333;
   font-size: 14px;
 }
-.app { display: flex; min-height: 100vh; }
+.app-layout { display: flex; min-height: 100vh; }
+
+/* 登录页 */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1e88e5 100%);
+}
+.login-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  width: 360px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+.login-card h2 { text-align: center; color: #1a1a2e; margin-bottom: 4px; }
+.login-sub { text-align: center; color: #888; font-size: 12px; margin-bottom: 24px; }
 
 /* 侧边栏 */
 .sidebar {
@@ -212,10 +230,38 @@ tr:hover td { background: #f8f9ff; }
 /* 响应式 */
 @media (max-width: 768px) {
   .sidebar { width: 60px; }
-  .sidebar-header h2, .sidebar-header p, .nav-item span { display: none; }
+  .sidebar-header h2, .sidebar-header p, .nav-item span:not(.icon) { display: none; }
   .nav-item { justify-content: center; padding: 12px; }
   .nav-item .icon { margin-right: 0; }
   .main { margin-left: 60px; padding: 12px; }
   .form-row { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .login-card { width: 90%; padding: 24px; }
 }
+
+/* 用户信息 */
+.user-info { font-size: 13px; color: #666; }
+
+/* 导航分隔线 */
+.nav-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 10px 20px; }
+
+/* 数字颜色 */
+.num-green { color: #43a047 !important; }
+.num-red { color: #e53935 !important; }
+.num-blue { color: #1e88e5 !important; }
+
+/* 进度条 */
+.progress-bar {
+  display: inline-block;
+  width: 60px;
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  overflow: hidden;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+
+/* 徽章补充 */
+.badge-red { background: #fbe9e7; color: #c62828; }
